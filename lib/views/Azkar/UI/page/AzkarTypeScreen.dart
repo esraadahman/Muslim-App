@@ -146,7 +146,9 @@ class _Azkar_Zeker_WidgetState extends State<Azkar_Zeker_Widget> {
           Center(
             child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.secondary,
+                  backgroundColor: widget.count == 0
+                      ? AppColors.whiteColor.withOpacity(0.5)
+                      : AppColors.secondary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -172,7 +174,6 @@ class _Azkar_Zeker_WidgetState extends State<Azkar_Zeker_Widget> {
     );
   }
 }
-
 
 void _showAzkarNotificationSheet(BuildContext context, bool isSabah) {
   bool isEnabled = false;
@@ -218,7 +219,7 @@ void _showAzkarNotificationSheet(BuildContext context, bool isSabah) {
                         setState(() => isEnabled = value);
 
                         if (!value) {
-                        LocalNotificationService.cancelNotification(
+                          LocalNotificationService.cancelNotification(
                               isSabah ? 1 : 2);
                         }
                       },
@@ -251,12 +252,10 @@ void _showAzkarNotificationSheet(BuildContext context, bool isSabah) {
                           if (picked != null) {
                             setState(() => selectedTime = picked);
 
-                              LocalNotificationService.showSchduledNotification(
+                            LocalNotificationService.showSchduledNotification(
                               id: isSabah ? 1 : 2,
                               time: picked,
-                              title: isSabah
-                                  ? "أذكار الصباح"
-                                  : "أذكار المساء",
+                              title: isSabah ? "أذكار الصباح" : "أذكار المساء",
                               body: "لا تنسَ قراءة الأذكار 🤍",
                             );
                           }

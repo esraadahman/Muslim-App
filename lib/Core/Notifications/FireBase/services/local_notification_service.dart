@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:developer';
+import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:http/http.dart' as http;
@@ -29,6 +31,16 @@ class LocalNotificationService {
       onDidReceiveNotificationResponse: onTap,
       onDidReceiveBackgroundNotificationResponse: onTap,
     );
+
+    if (Platform.isAndroid) {
+      final androidImplementation =
+          flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>();
+      bool granted =
+          await androidImplementation?.requestNotificationsPermission() ??
+              false;
+      print('Notification permission granted: $granted');
+    }
   }
 
   static Future<void> showBasicNotification(RemoteMessage message) async {
@@ -111,42 +123,57 @@ class LocalNotificationService {
     await flutterLocalNotificationsPlugin.cancel(id);
   }
 
-// showSchduledNotification
-  static void showSchduledNotification({
+// // showSchduledNotification
+  static Future<void> showSchduledNotification({
     required int id,
     required String title,
     required String body,
     required TimeOfDay time,
   }) async {
-    const AndroidNotificationDetails android = AndroidNotificationDetails(
+    print("scheduled notification called");
+
+    const android = AndroidNotificationDetails(
       'azkar_channel',
       'Azkar Notifications',
+      channelDescription: 'Daily Azkar reminders',
       importance: Importance.max,
       priority: Priority.high,
+      playSound: true,
+      enableVibration: true,
     );
-    NotificationDetails details = const NotificationDetails(
-      android: android,
-    );
-    AndroidScheduleMode androidScheduleMode = AndroidScheduleMode.alarmClock;
 
-    // need to get time and location of device
+    const details = NotificationDetails(android: android);
+
     tz.initializeTimeZones();
-    final now = DateTime.now();
+    tz.setLocalLocation(tz.getLocation('Africa/Cairo'));
+
+    final now = tz.TZDateTime.now(tz.local);
+
+    var scheduledDate = tz.TZDateTime(
+      tz.local,
+      now.year,
+      now.month,
+      now.day,
+      time.hour,
+      time.minute,
+    );
+
+    if (scheduledDate.isBefore(now)) {
+      scheduledDate = scheduledDate.add(const Duration(days: 1));
+    }
 
     await flutterLocalNotificationsPlugin.zonedSchedule(
-        id,
-        title,
-        body,
+      id,
+      title,
+      body,
+      scheduledDate,
+      details,
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
+      matchDateTimeComponents: DateTimeComponents.time,
+    );
 
-        // send notification after 10 seconds to click
-        // tz.TZDateTime.now(tz.local).add(const Duration(seconds: 10)),
-        tz.TZDateTime(
-            tz.local, now.year, now.month, now.day, time.hour, time.minute),
-        details,
-        payload: "Payload Data",
-        uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
-        androidScheduleMode: androidScheduleMode,
-        matchDateTimeComponents: DateTimeComponents.time);
+    print("scheduled notification ended for $scheduledDate");
   }
 }

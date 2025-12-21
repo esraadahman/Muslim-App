@@ -1,28 +1,40 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:muslim_app/Core/constants/Lists.dart';
 import 'package:muslim_app/Core/constants/colors.dart';
 import 'package:muslim_app/Core/constants/sizeClass.dart';
+import 'package:muslim_app/data/repositories/dataRepo.dart';
 import 'package:muslim_app/views/Azkar/UI/page/AzkarScreen.dart';
 import 'package:muslim_app/views/Home/UI/Page/HomeScreen.dart';
 import 'package:muslim_app/views/PrayTimes/UI/Page/PrayTimes.dart';
 import 'package:muslim_app/views/Quran/UI/page/quran.dart';
+import 'package:muslim_app/views/Tasbih/UI/Widget/Actions/AddTasbihDialog.dart';
+import 'package:muslim_app/views/Tasbih/UI/Widget/showAllTasbih.dart';
+import 'package:muslim_app/views/Tasbih/UI/page/Tasbihs.dart';
 
 class MainDrawerScreen extends StatefulWidget {
-  const MainDrawerScreen({super.key});
+  int index;
+  MainDrawerScreen({super.key, this.index = 0});
 
   @override
   State<MainDrawerScreen> createState() => _MainDrawerScreenState();
 }
 
 class _MainDrawerScreenState extends State<MainDrawerScreen> {
-  int currentIndex = 0;
+  late int currentIndex;
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    currentIndex = widget.index;
+  }
 
   final List<Widget> pages = const [
     HomeScreen(),
     Quran(),
-    AzkarScreen(), // Replace with AzkarPage(),
+    AzkarScreen(),
     Praytimes(),
-    Text('Tasbih Page'), // Replace with TasbihPage(),
+    TasbihScreen()
   ];
 
   final List<String> titles = [
@@ -46,6 +58,18 @@ class _MainDrawerScreenState extends State<MainDrawerScreen> {
         ),
         centerTitle: true,
         iconTheme: IconThemeData(color: AppColors.deepColor),
+        actions: [
+          if (currentIndex == 4)
+            IconButton(
+                onPressed: () {
+          
+                  showAllTasbih(context);
+                },
+                icon: Icon(
+                  Icons.menu_open_rounded,
+                  size: screenWidth(context) / 14,
+                ))
+        ],
       ),
       drawer: Drawer(
         width: screenWidth(context) / 1.5,

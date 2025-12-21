@@ -7,6 +7,7 @@ import 'package:muslim_app/Core/commonImports/commonImports.dart';
 import 'package:muslim_app/Core/constants/colors.dart';
 import 'package:muslim_app/Core/constants/decoration.dart';
 import 'package:muslim_app/Core/constants/sizeClass.dart';
+import 'package:muslim_app/data/repositories/dataRepo.dart';
 import 'package:muslim_app/views/Quran/cubit/cubit/quran_cubit.dart';
 import 'package:muslim_app/views/Surah/UI/page/JuzScreen.dart';
 import 'package:muslim_app/views/Surah/UI/page/SurahScreen.dart';
@@ -105,6 +106,8 @@ class _QuranState extends State<Quran> {
                                 itemBuilder: (context, index) {
                                   return GestureDetector(
                                     onTap: () {
+                                      getDataStore.UpdateLastRead(
+                                          "Surah ${state.quranlist[index].name}");
                                       context.navigateTo(SurahScreen(
                                           surahNumber:
                                               state.quranlist[index].number));
@@ -137,6 +140,7 @@ class _QuranState extends State<Quran> {
                         itemBuilder: (context, index) {
                           return GestureDetector(
                             onTap: () {
+                              getDataStore.UpdateLastRead("Juz ${index + 1}");
                               context
                                   .navigateTo(Juzscreen(JuzNumber: index + 1));
                             },

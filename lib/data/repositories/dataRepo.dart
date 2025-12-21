@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:adhan/adhan.dart';
 import 'package:http/http.dart' as http;
+import 'package:muslim_app/Core/Hive/hive_constants.dart';
 import 'package:muslim_app/viewmodels/AzkarModel.dart';
 import 'package:muslim_app/viewmodels/JuzModel.dart';
 import 'package:muslim_app/viewmodels/PrayerModel.dart';
@@ -164,5 +165,126 @@ class DataRepo {
     } else {
       throw Exception('Failed to load Quran list');
     }
+  }
+}
+
+class getDataStore {
+  static final hive = HiveConstants();
+  static Map<String, int> getTasbihList() {
+    try {
+      final data = hive.getData("tasbih_list");
+
+      return Map<String, int>.from(data ?? {});
+    } catch (e) {
+      throw Exception("Error retrieving Tasbih list: $e");
+    }
+  }
+
+  static String getLastRead() {
+    try {
+      final data = hive.getData("LastRead");
+
+      return data;
+    } catch (e) {
+      throw Exception("Error retrieving Last Read: $e");
+    }
+  }
+
+  static void UpdateLastRead(String UpdateLastRead) {
+    try {
+      hive.saveData("LastRead", UpdateLastRead);
+    } catch (e) {
+      throw Exception("Error retrieving Last Read: $e");
+    }
+  }
+
+  static Future<void> saveTasbihList(Map<String, int> map) async {
+    await hive.saveData("tasbih_list", map);
+  }
+
+  static String addTasbih(String tasbihText) {
+    try {
+      final map = getTasbihList();
+
+      // prevent duplicates
+      if (map.containsKey(tasbihText)) return "Tasbih already exists";
+
+      map[tasbihText] = 0;
+
+      getDataStore.saveTasbihList(map);
+      return "Tasbih added successfully";
+    } catch (e) {
+      return "Error adding Tasbih: $e";
+    }
+  }
+
+  static String resetTasbih(String tasbihText) {
+    try {
+      final map = getTasbihList();
+
+      // check if tasbih exists
+      if (!map.containsKey(tasbihText)) {
+        return "Tasbih not found";
+      }
+
+      // reset count to zero
+      map[tasbihText] = 0;
+
+      // save updated map
+      getDataStore.saveTasbihList(map);
+
+      return "Tasbih count has been reset";
+    } catch (e) {
+      return "Error resetting Tasbih: $e";
+    }
+  }
+
+  static String changeCountOfTasbih(String tasbihText, int count) {
+    try {
+      final map = getTasbihList();
+
+      // check if tasbih exists
+      if (!map.containsKey(tasbihText)) {
+        return "Tasbih not found";
+      }
+
+      // reset count to zero
+      map[tasbihText] = count;
+
+      // save updated map
+      getDataStore.saveTasbihList(map);
+
+      return "Tasbih count has been updated";
+    } catch (e) {
+      return "Error resetting Tasbih: $e";
+    }
+  }
+
+  static Future<void> deleteTasbih(String tasbihText) async {
+    final map = getTasbihList();
+
+    if (!map.containsKey(tasbihText)) return;
+
+    map.remove(tasbihText);
+
+    await saveTasbihList(map);
+  }
+
+  static Future<void> editTasbihName(
+    String oldName,
+    String newName,
+  ) async {
+    final map = getTasbihList();
+
+    // prevent errors
+    if (!map.containsKey(oldName)) return;
+    if (map.containsKey(newName)) return;
+
+    final count = map[oldName]!;
+
+    map.remove(oldName);
+    map[newName] = count;
+
+    await saveTasbihList(map);
   }
 }

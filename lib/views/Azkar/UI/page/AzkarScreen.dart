@@ -11,64 +11,38 @@ class AzkarScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(children: [
-      Container(
-        //   color: AppColors.background,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              AppColors.background,
-              AppColors.textPrimary.withOpacity(0.9),
-            ],
-          ),
-        ),
-      ),
-      Positioned(
-        bottom: 0,
-        left: 0,
-        right: 0,
-        child: Opacity(
-          opacity: 0.15,
-          child: Image.asset(
-            'assets/images/mosque 1 (1).png',
-            fit: BoxFit.fill,
-          ),
-        ),
-      ),
-      SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              size.height(screenHight(context) * .04),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  GestureDetector(
+    return BackgroundCustom(
+        child: SafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            size.height(screenHight(context) * .04),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    context.navigateTo(AzkarTypeScreen(isSabah: true));
+                  },
+                  child: AzkarMiniWidget(
+                    imagePath: 'assets/images/contrast.png',
+                    name: " اذكار الصباح   ",
+                  ),
+                ),
+                GestureDetector(
                     onTap: () {
-                      context.navigateTo(AzkarTypeScreen(isSabah: true));
+                      context.navigateTo(AzkarTypeScreen(isSabah: false));
                     },
                     child: AzkarMiniWidget(
-                      imagePath: 'assets/images/contrast.png',
-                      name: " اذكار الصباح   ",
-                    ),
-                  ),
-                  GestureDetector(
-                      onTap: () {
-                        context.navigateTo(AzkarTypeScreen(isSabah: false));
-                      },
-                      child: AzkarMiniWidget(
-                        imagePath: 'assets/images/crescent-moon.png',
-                        name: " اذكار المساء   ",
-                      ))
-                ],
-              )
-            ],
-          ),
+                      imagePath: 'assets/images/crescent-moon.png',
+                      name: " اذكار المساء   ",
+                    ))
+              ],
+            )
+          ],
         ),
-      )
-    ]);
+      ),
+    ));
   }
 }
 
@@ -115,5 +89,41 @@ class AzkarMiniWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class BackgroundCustom extends StatelessWidget {
+  const BackgroundCustom({super.key, required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    return Stack(children: [
+      Container(
+        //   color: AppColors.background,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              AppColors.background,
+              AppColors.textPrimary.withOpacity(0.9),
+            ],
+          ),
+        ),
+      ),
+      Positioned(
+        bottom: 0,
+        left: 0,
+        right: 0,
+        child: Opacity(
+          opacity: 0.15,
+          child: Image.asset(
+            'assets/images/mosque 1 (1).png',
+            fit: BoxFit.fill,
+          ),
+        ),
+      ),
+      child,
+    ]);
   }
 }

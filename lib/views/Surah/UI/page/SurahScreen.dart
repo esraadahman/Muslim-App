@@ -1,8 +1,12 @@
+import 'dart:math';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:muslim_app/Core/commonImports/commonImports.dart';
 import 'package:muslim_app/Core/constants/colors.dart';
 import 'package:muslim_app/Core/constants/sizeClass.dart';
+import 'package:muslim_app/viewmodels/surah_response.dart';
+import 'package:muslim_app/views/Quran/UI/page/quran.dart';
 import 'package:muslim_app/views/Surah/cubit/cubit/surah_cubit.dart';
 
 class SurahScreen extends StatefulWidget {
@@ -52,6 +56,30 @@ class _SurahScreenState extends State<SurahScreen> {
                                     fontWeight: FontWeight.bold),
                               ),
                             ),
+                            // RichText(
+                            //     textAlign: TextAlign.justify,
+                            //     text: TextSpan(children: [
+                            //       for (int i = 0;
+                            //           i < state.surahModel.numberOfAyahs;
+                            //           i++) ...[
+                            //         TextSpan(
+                            //           text: state.surahModel.ayahs[i].text,
+                            //           style: GoogleFonts.amiri(
+                            //             fontSize: 22,
+                            //             height: 2,
+                            //             color: AppColors.deepColor,
+                            //           ),
+                            //         ),
+                            //         TextSpan(
+                            //           text:
+                            //               ' ﴾ ${state.surahModel.ayahs[i].numberInSurah}﴿',
+                            //           style: GoogleFonts.amiri(
+                            //             fontSize: 16,
+                            //             color: AppColors.textPrimary,
+                            //           ),
+                            //         ),
+                            //       ]
+                            //     ]))
                             SizedBox(
                                 height: screenHight(context),
                                 child: ListView.builder(
@@ -70,14 +98,14 @@ class _SurahScreenState extends State<SurahScreen> {
                                               style: GoogleFonts.amiri(
                                                 fontSize: 22,
                                                 height: 2,
-                                                color: Colors.black,
+                                                color: AppColors.deepColor,
                                               ),
                                             ),
                                             TextSpan(
                                               text: ' ﴿${ayah.numberInSurah}﴾ ',
                                               style: GoogleFonts.amiri(
                                                 fontSize: 16,
-                                                color: Colors.grey,
+                                                color: AppColors.textPrimary,
                                               ),
                                             ),
                                           ],

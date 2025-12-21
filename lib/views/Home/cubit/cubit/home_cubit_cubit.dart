@@ -9,12 +9,13 @@ class HomeCubitCubit extends Cubit<HomeCubitState> {
   HomeCubitCubit() : super(HomeCubitInitial()) {
     loadNextPrayer();
   }
-
+  late String text;
   Timer? _timer_Minute;
   final HijriCalendar today = HijriCalendar.now();
 
   Future<void> loadNextPrayer() async {
     emit(LoadingHomeState());
+    text = getDataStore.getLastRead();
     _updateNextPrayer();
     _timer_Minute?.cancel();
 
@@ -43,4 +44,9 @@ class HomeCubitCubit extends Cubit<HomeCubitState> {
     _timer_Minute?.cancel();
     return super.close();
   }
+
+  // String getLastRead() {
+  //   String text = getDataStore.getLastRead();
+  //   return text;
+  // }
 }

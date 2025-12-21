@@ -1,4 +1,3 @@
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -7,6 +6,7 @@ import 'package:muslim_app/Core/commonImports/commonImports.dart';
 import 'package:muslim_app/Core/constants/colors.dart';
 import 'package:muslim_app/Core/constants/decoration.dart';
 import 'package:muslim_app/Core/constants/sizeClass.dart';
+import 'package:muslim_app/data/repositories/dataRepo.dart';
 import 'package:muslim_app/views/Home/cubit/cubit/home_cubit_cubit.dart';
 import 'package:muslim_app/views/Surah/UI/page/SurahScreen.dart';
 import 'package:muslim_app/views/Surah/UI/page/ayah_karasi.dart';
@@ -163,8 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             size.height(screenHight(context) / 80),
                             Text(
-                              "approximatly 2 pages",
-                              //  DataRepo.getDailyQuranReading(),
+                              "${context.read<HomeCubitCubit>().text}",
                               style: TextStyle(
                                 fontSize: screenWidth(context) / 25,
                                 fontWeight: FontWeight.bold,
